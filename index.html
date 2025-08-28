@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> K-pop Star AleXa Reveals Favorite Things About South Korea  </title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#f5f8fa; color:#232340; }
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      transition: all .2s;
+      min-height: 100vh;
+      background: #f5f8fa;
+    }
+    .container.horizontal {
+      max-width: 100vw;
+      margin: 0;
+      flex-direction: row;
+      min-height: 100vh;
+      height: 100vh;
+      background: #f5f8fa;
+    }
+    .left-panel {
+  width: 40%;
+  min-width: 320px;
+  background: #f5f8fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  z-index: 100;
+}
+
+    .right-panel {
+      width: 60%;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      border-left: 2px solid #dbeafe;
+      min-height: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 0;
+    }
+    #fixed-top-group, #fixed-top-group-vert {
+      width: 100%;
+      background: #f5f8fa;
+      box-shadow: 0 4px 16px #d5dae533;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 12px;
+    }
+    #player, #player-vert {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      border-radius: 18px 18px 0 0;
+      background: #000;
+      box-shadow: 0 2px 10px #cdd4e7;
+      display: block;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    #fixed-controls, #fixed-controls-vert {
+      width: 100%;
+      background: #f5f8fa;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 4px;
+    }
+    #progress, #progress-vert {
+      margin:12px 18px 8px 18px;
+      font-size:17px;
+      font-weight:500;
+      text-align:right;
+    }
+    #controls, #controls-vert {
+      display:flex;
+      gap:10px;
+      margin:0 18px 10px 18px;
+      align-items:center;
+      justify-content:center;
+    }
+    #controls button, #controls-vert button {
+      font-size:15px; padding:7px 14px; border-radius:10px; border:none;
+      background:#dbeafe; color:#232340; cursor:pointer;
+      transition: .13s;
+      white-space: nowrap;
+    }
+    #controls button.active, #controls-vert button.active { background:#232340; color:#fff; }
+    #mode-btn, #layout-btn, #mode-btn-vert, #layout-btn-vert {
+      font-size:14px; padding:6px 12px; border-radius:9px; border:none;
+      background:#fed7aa; color:#c2410c; cursor:pointer; margin-left:8px;
+      white-space: nowrap;
+    }
+    #mode-btn.active, #layout-btn.active, #mode-btn-vert.active, #layout-btn-vert.active { background:#c2410c; color:#fff;}
+    #subs-vert {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: center;
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 330px);
+      min-height: 0;
+    }
+    #subs {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: stretch;
+    }
+    .sub-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      gap: 10px;
+      box-sizing: border-box;
+      margin: 0 auto;
+      transition: outline 0.15s, box-shadow 0.15s;
+    }
+    .sub-row.active {
+      outline: 3px solid #3b82f6 !important;
+      border-radius: 16px;
+      box-shadow: 0 0 0 2px #93c5fd66;
+      z-index: 1;
+    }
+    .sub-btn {
+      flex: 1 1 0%;
+      min-width: 0;
+      max-width: 100%;
+      font-size: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      background: #e0e7ff;
+      color: #232340;
+      text-align: left;
+      transition: .13s;
+      white-space: normal;
+      line-height: 1.3;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      box-sizing: border-box;
+    }
+    .hide-btn, .check-btn {
+      flex-shrink: 0;
+      min-width: 44px;
+      max-width: 44px;
+      height: 44px;
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .container.horizontal .sub-btn {
+      font-size: 30px;
+      padding: 18px 32px;
+    }
+    .container.horizontal .hide-btn,
+    .container.horizontal .check-btn {
+      font-size: 30px;
+      min-width: 52px;
+      max-width: 52px;
+      height: 52px;
+    }
+    .sub-btn:active { background:#a5b4fc; }
+    .sub-btn.learned { background:#a7f3d0; color:#157348; text-decoration:line-through; }
+    .hide-btn.active { color:#3b3b3b; }
+    .check-btn.checked { color:#22c55e; }
+    #vertical-root {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f5f8fa;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #fixed-top-group-vert {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f5f8fa;
+    }
+    @media (max-width: 900px) {
+      .container.horizontal .left-panel, .container.horizontal .right-panel { width: 100%; min-width:0;}
+      .container.horizontal { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .container, .container.horizontal { flex-direction: column !important; max-width: 100vw !important; }
+      .left-panel, .right-panel { width: 100% !important; min-width:0;}
+      #fixed-top-group, #fixed-top-group-vert { border-radius:0 0 14px 14px; }
+      #player, #player-vert { border-radius:0;}
+      #fixed-controls, #fixed-controls-vert { border-radius:0 0 14px 14px;}
+      .sub-btn { font-size:15px; padding:12px;}
+      #progress, #progress-vert { font-size:14px;}
+      #vertical-root { max-width: 100vw; }
+      .sub-row { max-width: 100vw; }
+      .sub-btn { max-width: 98vw; }
+      .container.horizontal .sub-btn { font-size: 18px; }
+      .container.horizontal .hide-btn, .container.horizontal .check-btn { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="container">
+  <!-- 가로모드(좌우) 패널 -->
+  <div class="left-panel" id="left-panel" style="display:none">
+    <div id="fixed-top-group">
+      <iframe id="player" src="https://www.youtube.com/embed/wEkRnZ4R6PE?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls">
+        <div id="progress"></div>
+        <div id="controls">
+          <button id="show-all" class="active">전체 보기</button>
+          <button id="show-learned">외웠음 보기</button>
+          <button id="mode-btn" class="active">한줄 재생</button>
+          <button id="layout-btn" title="세로모드로 전환">세로모드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="right-panel" id="right-panel" style="display:none">
+    <div id="subs"></div>
+  </div>
+  <!-- 세로모드 패널 -->
+  <div id="vertical-root">
+    <div id="fixed-top-group-vert">
+      <iframe id="player-vert" src="https://www.youtube.com/embed/wEkRnZ4R6PE?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls-vert">
+        <div id="progress-vert"></div>
+        <div id="controls-vert">
+          <button id="show-all-vert" class="active">전체 보기</button>
+          <button id="show-learned-vert">외웠음 보기</button>
+          <button id="mode-btn-vert" class="active">한줄 재생</button>
+          <button id="layout-btn-vert" title="가로모드로 전환">가로모드</button>
+        </div>
+      </div>
+    </div>
+    <div id="subs-vert"></div>
+  </div>
+</div>
+<script>
+const SUBS = [
+  { "text": "Everybody say hello to Alexa.", "start": 15.411, "end": 17.171 },
+  { "text": "Congratulations, once again..", "start": 42.301, "end": 43.813 },
+  { "text": "- Thank you so much.", "start": 43.813, "end": 44.646 },
+  { "text": "on American Song Contest", "start": 43.846, "end": 44.812 },
+  { "text": "and all your success that has ensued that's so cool.", "start": 44.836, "end": 48.129 },
+  { "text": "- Thank you.", "start": 48.14, "end": 48.638 },
+  { "text": "- What was it like going back home", "start": 48.649, "end": 49.696 },
+  { "text": "like after that big win", "start": 49.707, "end": 50.683 },
+  { "text": "and then you've been on the road a lot.", "start": 50.694, "end": 52.107 },
+  { "text": "- I, I have been on the road, in the air, on the ocean,", "start": 52.118, "end": 55.206 },
+  { "text": "- [Kelly] Yeah. - Everywhere between.", "start": 55.217, "end": 56.509 },
+  { "text": "- [Kelly] Yeah. - It was crazy though.", "start": 56.89, "end": 57.772 },
+  { "text": "I mean, for one,", "start": 57.783, "end": 58.37 },
+  { "text": "I still can't believe that it even happened.", "start": 58.381, "end": 59.912 },
+  { "text": "I mean, getting to meet, you know,", "start": 59.923, "end": 61.104 },
+  { "text": "someone I've idolized my whole life, Kelly Clarkson.", "start": 61.115, "end": 62.869 },
+  { "text": "(crowd cheers) - That was like,", "start": 62.88, "end": 63.618 },
+  { "text": "that was like me with Snoop.", "start": 63.919, "end": 65.403 },
+  { "text": "That was like me with Snoop.", "start": 65.911, "end": 67.253 },
+  { "text": "- I know, he was so fun.", "start": 68.551, "end": 69.932 },
+  { "text": "And amazingly productive stoned.", "start": 70.425, "end": 72.487 },
+  { "text": "(Alexa laughing) Yeah, yeah.", "start": 72.487, "end": 73.883 },
+  { "text": "I was like, \"Wow, okay.\"", "start": 73.894, "end": 75.919 },
+  { "text": "Uh, so what, so you're from Oklahoma and I kept,", "start": 75.919, "end": 78.089 },
+  { "text": "I remember hearing that the first time on the show", "start": 78.089, "end": 79.827 },
+  { "text": "and I was like, K-pop.", "start": 79.838, "end": 81.338 },
+  { "text": "Where did the influence of that come from?", "start": 81.349, "end": 82.626 },
+  { "text": "Like how long have you been into K-pop?", "start": 82.637, "end": 83.893 },
+  { "text": "- I mean, you know, the K in Oklahoma, K-pop.", "start": 83.904, "end": 86.488 },
+  { "text": "- [Kelly] Totally.", "start": 86.499, "end": 87.248 },
+  { "text": "- No.", "start": 87.745, "end": 88.081 },
+  { "text": "- So much, it's a big thing there.", "start": 88.081, "end": 89.841 },
+  { "text": "- It is, totally.", "start": 89.841, "end": 90.816 },
+  { "text": "Now It is though, that's the surprising thing.", "start": 90.827, "end": 91.939 },
+  { "text": "- It's a big thing everywhere.", "start": 91.95, "end": 92.91 },
+  { "text": "My nephew and niece are obsessed and my children.", "start": 92.921, "end": 94.793 },
+  { "text": "- [Alexa] Really! - Yes, yeah.", "start": 94.804, "end": 95.624 },
+  { "text": "- As they should be. - [Kelly] Yeah.", "start": 95.635, "end": 96.904 },
+  { "text": "- But, so my mom is actually from Korea.", "start": 96.904, "end": 99.52 },
+  { "text": "She was adopted when she was five.", "start": 99.531, "end": 101.594 },
+  { "text": "So I really never had any like, you know.", "start": 102.187, "end": 104.32 },
+  { "text": "- [Kelly] Aw.", "start": 104.32, "end": 104.507 },
+  { "text": "- Yeah, that's me as a tiny, squishy baby.", "start": 104.518, "end": 106.408 },
+  { "text": "- Tiny squishy baby.", "start": 106.419, "end": 108.106 },
+  { "text": "- But I had no connection to my culture", "start": 108.106, "end": 109.696 },
+  { "text": "or like the Korean, you know, language,", "start": 109.707, "end": 111.327 },
+  { "text": "or anything growing up.", "start": 111.338, "end": 112.545 },
+  { "text": "Like, not even joking.", "start": 112.545, "end": 113.778 },
+  { "text": "The only connection I had was a jar of kimchi", "start": 113.778, "end": 115.97 },
+  { "text": "we always had in our fridge.", "start": 115.981, "end": 116.75 },
+  { "text": "My mom and I always had,", "start": 116.761, "end": 118.072 },
+  { "text": "does anyone like kimchi? Yeah? Okay.", "start": 118.083, "end": 120.674 },
+  { "text": "- I dunno if I've ever tried it,", "start": 120.674, "end": 122.135 },
+  { "text": "but you're like the third person", "start": 122.135, "end": 123.345 },
+  { "text": "to bring kimchi up on the show.", "start": 123.345, "end": 124.514 },
+  { "text": "And I'm like, how have I never tried this? I love food.", "start": 124.514, "end": 126.163 },
+  { "text": "- You should try it.", "start": 126.174, "end": 127.147 },
+  { "text": "- [Kelly] Yeah. - Yeah.", "start": 127.147, "end": 127.965 },
+  { "text": "I would probably love it, is it kind of like a,", "start": 127.976, "end": 130.071 },
+  { "text": "it's not a sauerkraut thing, is it?", "start": 130.276, "end": 131.468 },
+  { "text": "Like, it sits for a while?", "start": 131.479, "end": 132.197 },
+  { "text": "- Similarish, it is fermented like spicy cabbage, basically.", "start": 132.208, "end": 135.135 },
+  { "text": "- Love, I would love it. - You should try it,", "start": 135.135, "end": 136.564 },
+  { "text": "you should try it.", "start": 136.564, "end": 137.397 },
+  { "text": "- Yeah.", "start": 137.397, "end": 137.565 },
+  { "text": "- [Alexa] I should bring a jar next time.", "start": 137.576, "end": 138.348 },
+  { "text": "- I'm into all that, well, you don't have to bring gifts.", "start": 138.359, "end": 140.717 },
+  { "text": "You can just bring you. - Well..", "start": 140.717, "end": 141.55 },
+  { "text": "- Yeah. - Thank you. - It's okay, you're enough. - Thank you.", "start": 141.55, "end": 143.454 },
+  { "text": "- So when you spent a lot of time in Korea, right?", "start": 143.465, "end": 145.915 },
+  { "text": "- Yes, I've been living there for the past six years now.", "start": 145.946, "end": 148.319 },
+  { "text": "- So you love it then if you're there that much, oh my gosh.", "start": 148.478, "end": 150.823 },
+  { "text": "- I absolutely love it, yes.", "start": 150.823, "end": 152.041 },
+  { "text": "- what's your favorite thing", "start": 152.041, "end": 152.818 },
+  { "text": "or what, this is the thing that most surprised you about it?", "start": 152.829, "end": 154.83 },
+  { "text": "- Ooh, well, for one, like, you know how like restaurants and like bars", "start": 154.83, "end": 158.707 },
+  { "text": "close at like 2:00 AM 1:00 AM in America.", "start": 158.718, "end": 160.995 },
+  { "text": "- Yeah.", "start": 161.006, "end": 161.406 },
+  { "text": "- Korea, there's so much 24/7.", "start": 161.417, "end": 163.567 },
+  { "text": "Like bars, cafes, restaurants, stores.", "start": 163.607, "end": 165.805 },
+  { "text": "- Oh my God, did they get anything done? Okay.", "start": 165.816, "end": 168.476 },
+  { "text": "- We get so much done. - [Kelly] Okay.", "start": 168.476, "end": 169.589 },
+  { "text": "- And that's the surprising thing.", "start": 169.6, "end": 170.533 },
+  { "text": "Like we work, work, work, work, work.", "start": 170.544, "end": 172.25 },
+  { "text": "Like Korea is very workaholic.", "start": 172.261, "end": 174.107 },
+  { "text": "It's, it's a productive place to live.", "start": 174.118, "end": 175.948 },
+  { "text": "But another thing that surprised me,", "start": 175.959, "end": 177.657 },
+  { "text": "being from Oklahoma, mosquitoes are a thing, yeah?", "start": 177.668, "end": 179.919 },
+  { "text": "- [Kelly] Yeah.", "start": 179.93, "end": 180.316 },
+  { "text": "- But the mosquitoes in Korea are like massive.", "start": 180.327, "end": 183.625 },
+  { "text": "- Really? - Yeah, like, you know,", "start": 183.636, "end": 184.951 },
+  { "text": "normal mosquitoes here are like that big.", "start": 184.951, "end": 187.239 },
+  { "text": "- I can't stand mosquitoes.", "start": 186.139, "end": 187.911 },
+  { "text": "- But the ones in Korea are like that big.", "start": 187.922, "end": 190.16 },
+  { "text": "And like, if I'm laying down in bed", "start": 190.302, "end": 192.01 },
+  { "text": "and I look at my ceiling, I see when I'm like,", "start": 192.01, "end": 193.419 },
+  { "text": "oh no, and I stand up and I..", "start": 193.419, "end": 195.45 },
+  { "text": "- And I get attacked, it is so funny, my daughter and I", "start": 195.461, "end": 198.033 },
+  { "text": "will get, we will have a thousand red bumps on us", "start": 198.033, "end": 199.979 },
+  { "text": "and my son will not have one.", "start": 199.99, "end": 201.518 }
+];
+
+
+
+const STORAGE_KEY = 'subStatus_asianfood_yt';
+let status = {};
+let mode = 'vertical'; // vertical | horizontal
+let playingSubIdx = null;
+let pausedSubIdx = null;
+let paused = false;
+let playMode = 'single';
+let timeoutId, player, playerVert, currentView = 'all';
+
+// 추가: 마지막 클릭 자막 index
+let selectedSubIdx = null;
+
+function loadStatus() {
+  try {
+    status = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    for (let i=0; i<SUBS.length; i++) {
+      if (!status[i]) status[i]={hide:false,learned:false};
+    }
+  } catch { status = {}; }
+}
+function saveStatus() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
+}
+
+function renderSubs(view='all', mode='vertical') {
+  const subsDiv = (mode==='vertical') ? document.getElementById('subs-vert') : document.getElementById('subs');
+  subsDiv.innerHTML = '';
+  let learned = 0;
+  SUBS.forEach((sub, idx) => {
+    if (view==='learned' && !status[idx].learned) return;
+    if (status[idx].learned) learned++;
+    const row = document.createElement('div');
+    row.className = 'sub-row';
+    if (idx === selectedSubIdx) row.className += ' active';
+    const btn = document.createElement('button');
+    btn.className = 'sub-btn' + (status[idx].learned ? ' learned':'');
+    btn.innerText = status[idx].hide ? '🙈' : sub.text;
+    btn.onclick = () => playPauseOrRestartSub(idx, mode);
+    const hideBtn = document.createElement('button');
+    hideBtn.className = 'hide-btn' + (status[idx].hide ? ' active' : '');
+    hideBtn.innerText = '🙈';
+    hideBtn.title = status[idx].hide ? '자막 보이기' : '자막 숨기기';
+    hideBtn.onclick = (e) => {
+      status[idx].hide = !status[idx].hide;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'check-btn' + (status[idx].learned ? ' checked':'');
+    checkBtn.innerText = '✔️';
+    checkBtn.title = status[idx].learned ? '외웠음 해제' : '외웠음';
+    checkBtn.onclick = (e) => {
+      status[idx].learned = !status[idx].learned;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    row.appendChild(btn);
+    row.appendChild(hideBtn);
+    row.appendChild(checkBtn);
+    subsDiv.appendChild(row);
+  });
+  let percent = SUBS.length ? Math.round(learned/SUBS.length*100) : 0;
+  const prog = (mode==='vertical') ? document.getElementById('progress-vert') : document.getElementById('progress');
+  if (prog) prog.innerHTML =
+    `진행률: <b>${percent}%</b> (${learned}/${SUBS.length})`;
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player');
+  playerVert = new YT.Player('player-vert');
+}
+window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+// 클릭한 자막 줄만 테두리 남기고, 재생이 끝나도 유지
+function playPauseOrRestartSub(idx, mode='vertical') {
+  selectedSubIdx = idx;
+  renderSubs(currentView, mode);
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  if (!curPlayer || !curPlayer.seekTo) return;
+  const state = curPlayer.getPlayerState();
+  if (playingSubIdx !== idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    pausedSubIdx = null;
+    paused = false;
+    return;
+  }
+  if (state === 1) {
+    curPlayer.pauseVideo();
+    if (timeoutId) clearTimeout(timeoutId);
+    paused = true;
+    pausedSubIdx = idx;
+    playingSubIdx = null;
+    return;
+  }
+  if (state === 2 && paused && pausedSubIdx === idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    paused = false;
+    pausedSubIdx = null;
+    return;
+  }
+  playSubByMode(idx, mode);
+  playingSubIdx = idx;
+  paused = false;
+  pausedSubIdx = null;
+}
+function playSubByMode(idx, mode='vertical') {
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  let start = SUBS[idx].start;
+  let end;
+  if (playMode === 'single') {
+    end = SUBS[idx].end;
+  } else {
+    end = (SUBS[idx+1] ? SUBS[idx+1].end : SUBS[idx].end);
+  }
+  curPlayer.seekTo(start, true);
+  curPlayer.playVideo();
+  if (timeoutId) clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    curPlayer.pauseVideo();
+    playingSubIdx = null;
+    paused = false;
+    pausedSubIdx = null;
+    // 재생 종료 시에도 selectedSubIdx는 그대로, outline 유지!
+  }, (end - start) * 1000);
+}
+function setLayout(newMode) {
+  mode = newMode;
+  const cont = document.getElementById('container');
+  if (mode === 'horizontal') {
+    cont.classList.add('horizontal');
+    document.getElementById('left-panel').style.display = '';
+    document.getElementById('right-panel').style.display = '';
+    document.getElementById('vertical-root').style.display = 'none';
+    renderSubs(currentView, 'horizontal');
+  } else {
+    cont.classList.remove('horizontal');
+    document.getElementById('left-panel').style.display = 'none';
+    document.getElementById('right-panel').style.display = 'none';
+    document.getElementById('vertical-root').style.display = '';
+    renderSubs(currentView, 'vertical');
+  }
+}
+function setHandlers() {
+  // 세로모드
+  document.getElementById('show-all-vert').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned-vert').classList.remove('active');
+    renderSubs('all', 'vertical');
+  };
+  document.getElementById('show-learned-vert').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all-vert').classList.remove('active');
+    renderSubs('learned', 'vertical');
+  };
+  document.getElementById('mode-btn-vert').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn-vert').onclick = function() {
+    setLayout('horizontal');
+  };
+  // 가로모드
+  document.getElementById('show-all').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned').classList.remove('active');
+    renderSubs('all', 'horizontal');
+  };
+  document.getElementById('show-learned').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all').classList.remove('active');
+    renderSubs('learned', 'horizontal');
+  };
+  document.getElementById('mode-btn').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn').onclick = function() {
+    setLayout('vertical');
+  };
+}
+window.onload = function() {
+  loadStatus();
+  setHandlers();
+  setLayout('vertical'); // 기본 세로모드
+  const tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+};
+</script>
+</body>
+</html>
